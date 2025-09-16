@@ -1,0 +1,65 @@
+5 Days Plan
+-----------
+
+2)MC in Namaste Dev (Pagination, Progress Bar) => Sunday, Monday
+
+3)Advanced Concepts in Frontend Interview in Namaste Dev => Saturday, Sunday and Monday
+
+5)JS LeetCode Questions (30 Questions) -> Daily 7 question from tomorrow
+
+6)Theory: ACID, SOLID, OOPS, Basics of SQL, Node and Express -> Daily 1 hr from today
+
+7)React JS + JS Recall -> Daily 1 hr from today
+
+8)DSA Recall -> Daily 1 hr from today
+
+9)Daily DSA -> Noon
+
+
+Completed
+---------
+
+
+1)React+TS in udemy => Today
+
+
+4)GraphQL
+-------
+a)https://youtu.be/5199E50O7SI?si=jqA77RGyNkXM1j7T - 1 1/2hrs ->Tomorrow Morning
+b)https://youtu.be/BNYwj0ZvU1U?si=FJpnbKwmYAaghbrB - 1hr -> Sunday Morning (Optional)
+
+
+typeof is used to return (runtime) or extract (TS) the type.
+
+type is used to specify or define a type.
+
+
+
+1)Chapter 6,7,8 and 9
+
+2)JS Recall
+
+3)React Recall
+
+5)Noted Questions
+
+4)Udemy ts, graphql recall
+
+
+interface
+
+Partial<Myclass> - optional ? to acces some var in interface
+
+
+
+-------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+

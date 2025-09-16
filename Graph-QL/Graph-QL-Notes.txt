@@ -1,0 +1,267 @@
+https://graphql.org/learn/
+
+apollor server for testing
+
+
+Graphql
+
+--query language (Query to req or mutate the data)
+--alternative to using a REST API
+
+Rest API Drawback
+------------------
+->Over fetching: Getting back more data than we need
+->Under fetching: Getting back less data than we need
+
+{
+id:2,
+bookName: "Harry Potter".
+author: {}
+}
+
+here we need another call to fetch the author details by calling by author id
+
+Data layer is little more complex
+
+
+GraphQL
+
+single Endpoint
+mygraphqlsite.com/graphql 
+
+->what data and what fields we need back from the server
+
+
+Query{
+   courses{
+	id,
+	title,
+	thumbnailUrl
+   }
+}
+
+
+fetch nested related data within a single query
+
+
+
+https://www.apollographql.com/docs/apollo-server/getting-started
+https://www.apollographql.com/docs/graphos/schema-design/federated-schemas/schema-types
+https://studio.apollographql.com/sandbox/explorer/?_gl=1%2Ald9c0x%2A_gcl_au%2AMTAwMDM2ODU2NC4xNzU3NzM5ODY5
+https://graphql.org/learn/
+
+
+
+  npm init --yes && npm pkg set type="module"
+
+  npm install @apollo/server graphql
+
+
+combination of all different types and the relationship to all other types and the kind of queries that can be made combine up to make something called a schema
+
+schema is something which describes shape of the graph and the data available on it
+
+
+Resolver - handle req and queries
+resolver obj is basically contains a bunch of resolver functions and the resolver function is used to handle the incoming req and return the data to the client 
+
+
+Single game or single review use query variable
+
+
+
+
+resolvers -> review(_, args, context)
+
+parent - resolver chain or use _
+
+args - arguments, can access the any query variable since with the query
+
+context - context object, supplying context values all of our resolvers such as authentication information something like that
+
+
+http://localhost:4000/
+
+Get All->
+
+
+query GamesQuery {
+  reviews {
+    id
+  }
+}
+
+--------------------------------------------------------
+Get By ID->
+
+
+
+query GetGame($id: ID!) {
+  game(id: $id) {
+    id,
+    title,
+    platform
+  }
+}
+
+
+variables
+{
+  "id": "1"
+}
+----------------------------------------------------------------
+
+Related Data
+
+
+
+
+
+query GetGame($id: ID!) {
+  game(id: $id) {
+    id,
+    title,
+    platform
+    reviews {
+      content
+    }
+  }
+}
+
+variables
+{
+  "id": "1"
+}
+
+
+
+output
+------
+{
+  "data": {
+    "game": {
+      "id": "1",
+      "title": "The Legend of Zelda: Breath of the Wild",
+      "platform": [
+        "Nintendo Switch",
+        "Wii U"
+      ],
+      "reviews": [
+        {
+          "content": "An absolute masterpiece. Exploration is unmatched!"
+        },
+        {
+          "content": "Exciting."
+        }
+      ]
+    }
+  }
+}
+----------------------------------------------------------
+
+Review Query
+
+query ReviewQuery($id: ID!) {
+  review(id: $id) {
+    id,
+    rating
+    game {
+      platform,
+      title
+      reviews {
+        id
+      }
+    }
+    author {
+      name
+    }
+  }
+}
+
+{
+  "id": "101"
+}
+----------------------------------------------------------------------------
+
+
+query AuthorQuery($id: ID!) {
+  author(id: $id) {
+    id,
+    name
+    reviews {
+      content
+    }
+  }
+}
+
+//{
+  "id": "201"
+}
+------------------------------------------------------------------------------------
+
+
+Mutations  - http://localhost:4000/
+---------
+
+kind of change want to make to the data whether it be add new data, delete data or update data
+
+
+Delete 
+
+mutation deleteMutation($id:ID!){
+  deleteGame(id: $id) {
+    id,
+    title,
+    platform
+  }
+}
+
+i/p
+{
+  "id": 4
+}
+
+
+------------------------------------------
+
+Add
+
+mutation addMutation($game: AddGameInput!){
+  addGame(game: $game) {
+    id,
+    title,
+    platform
+  }
+}
+
+
+i/p
+{
+  "game":{
+    "title": "Add new Game",
+    "platform": ["PS5","Nitendo"]
+  }
+}
+
+-----------------------------------------------------
+
+Edit
+
+mutation updateMutation($edits: EditGameInput!, $id:ID!){
+  updateGame(edits: $edits, id:$id) {
+    title,
+    platform
+  }
+}
+
+
+
+
+{
+  "edits":{
+    "platform": ["Mobile Game"]
+  },
+  "id": "2"
+}
+
+
